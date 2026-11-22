@@ -1,0 +1,32 @@
+name: Ubuntu VPS acceptance
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check installer and install private mock gateway
+        run: |
+          bash -n install.sh
+          sudo bash install.sh --mock
+          systemctl is-active gemini-private.service
+          ss -H -lnt 'sport = :18081' | grep -F '127.0.0.1:18081'
+      - name: Verify panel, static assets and credential permissions
+        run: |
+          curl -fsS http://127.0.0.1:18081/ | grep -q 'id="app"'
+          curl -fsS -o /dev/null http://127.0.0.1:18081/assets/index-DHxh912v.js
+          test "$(sudo stat -c %a /etc/gemini-private.env)" = 600
+          test "$(systemctl show -p DynamicUser --value gemini-private)" = yes
+      - name: Start sandboxed Chrome under the service identity
+        run: |
+          sudo sed -i 's/^BACKEND=mock$/BACKEND=browser/' /etc/gemini-private.env
+          sudo systemctl restart gemini-private
+          sudo python3 /opt/gemini-private/smoke.py /etc/gemini-private.env
+      - name: Report service diagnostics on failure
+        if: failure()
+        run: sudo journalctl -u gemini-private.service --no-pager -n 55

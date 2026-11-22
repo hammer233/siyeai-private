@@ -1,0 +1,32 @@
+[Unit]
+Description=Private Search AI gateway
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/gemini-private
+EnvironmentFile=/etc/gemini-private.env
+Environment=HOME=/var/lib/gemini-private XDG_CACHE_HOME=/var/cache/gemini-private PYTHONDONTWRITEBYTECODE=1
+StateDirectory=gemini-private
+StateDirectoryMode=0700
+CacheDirectory=gemini-private
+CacheDirectoryMode=0700
+UMask=0077
+ExecStartPre=/opt/gemini-private/.venv/bin/python /opt/gemini-private/browser_preflight.py
+ExecStart=/opt/gemini-private/.venv/bin/python -m uvicorn proxy_svc.app:app --host 127.0.0.1 --port 18081 --workers 1 --no-proxy-headers
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+MemoryHigh=900M
+MemoryMax=1200M
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target
