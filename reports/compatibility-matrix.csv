@@ -1,0 +1,14 @@
+scenario,scope,status,evidence
+主开场白 Markdown 表格及折叠块,固定上游格式化函数,PASS,Node 回归验证到净化入口
+备用开场白 HTML 表格,固定上游格式化函数,PASS,表头表题与样式字段到达净化入口
+合成预设普通及流式回复,回环 Mock HTTP,PASS,收到同样的最终文本及格式化输出
+显示 Regex 生成状态栏,固定上游 Regex 函数,PASS,保留持久化输入并输出折叠 HTML
+扩展挂载和清理,DOM 测试替身,PASS,首条和动态备用字段按钮
+安装升级回滚备份恢复,Docker 命令测试替身,PASS,维护脚本验收
+原生整站与真实浏览器,真实环境,NOT TESTED,以 GitHub Actions 运行及截图为准
+NastyTavern A B 全站对照,三个独立实例,NOT TESTED,待整站
+Pyre 请求对照,独立引擎,NOT TESTED,待整站
+角色卡 V1 V2 V3 PNG JSON CharX,真实导入导出测试,NOT TESTED,待整站
+真实角色卡和 Tavern Helper MVU,兼容性,NOT TESTED,等待代表性样本
+真实预设 世界书 Regex API 聊天操作,A B C 整站,NOT TESTED,待整站
+VPS HTTPS 内存 CPU 并发,真实 VPS,NOT TESTED,等待批准后的 VPS 验收

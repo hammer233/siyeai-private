@@ -1,0 +1,64 @@
+name: Verify SillyTavern candidate
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage pinned regression dependencies
+        run: |
+          set -euxo pipefail
+          mkdir -p .ci
+          for path in .ci/st .ci/nasty; do git init "$path"; done
+          git -C .ci/st fetch --depth 1 https://github.com/SillyTavern/SillyTavern.git 82b64a45c34facbc98ff4b9f33c067d3ccab6a17
+          git -C .ci/st checkout --detach FETCH_HEAD
+          git -C .ci/nasty fetch --depth 1 https://github.com/AnNastyLoneGirl/NastyTavern-UI.git ff6e36bdf3090dafa5b5ccc7e8d7c769af19f15c
+          git -C .ci/nasty checkout --detach FETCH_HEAD
+          npm install --no-save --ignore-scripts dompurify@3.4.2 showdown@2.1.0 playwright@1.62.1
+          node scripts/prepare-greeting-sources.mjs .ci/st .ci/nasty node_modules
+      - name: Verify formatter and deployment scripts
+        run: |
+          node --test tests/*.test.mjs
+          bash tests/deploy-smoke.sh
+      - name: Boot pinned native Docker image and verify authentication
+        run: |
+          set -euo pipefail
+          install_home="$RUNNER_TEMP/sillytavern-candidate"
+          bash deploy/install.sh --dir "$install_home" --ref "$GITHUB_SHA"
+          password="$(bash deploy/control.sh --dir "$install_home" credentials | sed -n 's/^密码：//p')"
+          test "${#password}" -eq 48
+          code="$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18000/)"
+          test "$code" = 401
+          curl -fsS -u "tavern:$password" http://127.0.0.1:18000/ > "$RUNNER_TEMP/st-index.html"
+          grep -q 'firstmessage_textarea' "$RUNNER_TEMP/st-index.html"
+          curl -fsS -u "tavern:$password" http://127.0.0.1:18000/scripts/extensions/third-party/private-rich-content/manifest.json > "$RUNNER_TEMP/st-manifest.json"
+          node -e 'const m=require(process.argv[1]); if (m.version !== "0.1.0") process.exit(1)' "$RUNNER_TEMP/st-manifest.json"
+          docker run --rm --pull always -e ST_DOMAIN=example.com \
+            -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.9-alpine \
+            caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Verify Chromium rich-content layouts
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/rich-content.browser.mjs
+          node tests/greetings.browser.mjs
+      - name: Store synthetic browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-regression
+          path: |
+            reports/greeting-browser.json
+            reports/rich-browser-results.json
+            screenshots/*.png
+          if-no-files-found: ignore

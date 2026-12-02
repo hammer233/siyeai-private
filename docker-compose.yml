@@ -1,0 +1,23 @@
+services:
+  sillytavern:
+    build:
+      context: ${ST_RELEASE_DIR:?}
+    image: st-private-local:${ST_REF:?}
+    environment:
+      NODE_ENV: production
+      PUID: ${ST_UID:?}
+      PGID: ${ST_GID:?}
+    volumes:
+      - ${ST_HOME:?}/runtime/config:/home/node/app/config
+      - ${ST_HOME:?}/runtime/data:/home/node/app/data
+      - ${ST_HOME:?}/runtime/plugins:/home/node/app/plugins
+      - ${ST_HOME:?}/runtime/backups:/home/node/app/backups
+    ports:
+      - "127.0.0.1:${ST_PORT:-18000}:8000"
+    healthcheck:
+      test: ["CMD", "node", "private-healthcheck.cjs"]
+      interval: 5s
+      timeout: 12s
+      start_period: 15s
+      retries: 16
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+{
+  "display_name": "开场白富文本预览",
+  "loading_order": 120,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "version": "0.1.0",
+  "auto_update": false,
+  "minimum_client_version": "1.19.1",
+  "hooks": {
+    "activate": "onEnable",
+    "enable": "onEnable",
+    "disable": "onDisable",
+    "clean": "onDisable"
+  }
+}

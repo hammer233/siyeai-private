@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!deploy/
+!deploy/healthcheck.cjs
+!extensions/
+!extensions/private-rich-content/
+!extensions/private-rich-content/**

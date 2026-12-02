@@ -1,0 +1,10 @@
+.env
+node_modules/
+upstream/
+runtime/
+releases/
+captures/
+backups/
+screenshots/*.png
+reports/*-results.json
+*.log

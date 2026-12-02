@@ -1,0 +1,4 @@
+{$ST_DOMAIN} {
+    header X-Content-Type-Options nosniff
+    reverse_proxy sillytavern:8000
+}

@@ -1,0 +1,26 @@
+✔ card fields survive normalization, rendering, and preview generation (0.863752ms)
+✔ native formatter expands a synthetic user macro at message zero (0.247593ms)
+✔ native formatter requests a display-stage Regex transform (0.10609ms)
+✔ native Markdown produces strong text and HTML reaches the sanitizer (0.111088ms)
+✔ NastyTavern primary card preview displays source text (0.131409ms)
+✔ NastyTavern alternate card preview escapes the alternate HTML (0.103196ms)
+✔ native alternate greeting remains rich markup before sanitization (0.131318ms)
+✔ fenced HTML in a greeting is intentionally displayed as code (0.148103ms)
+✔ native opening creation falls back to the first alternate (0.199681ms)
+✔ isolated HTTP entry point, fixture, and composed browser script load (30.504785ms)
+✔ preview controls follow live greeting fields, exclude templates and clean up on disable (1.8377ms)
+✔ extension manifest declares reachable activate, enable and disable handlers (0.933938ms)
+✔ main greeting reaches sanitization as semantic Markdown table and expandable HTML (13.561341ms)
+✔ alternate greeting preserves table caption, scope, and inline style before sanitization (3.402268ms)
+✔ fenced HTML remains a code sample (1.061009ms)
+✔ preview uses native formatting without rewriting chat or card content (1.428553ms)
+✔ preview delegates to native renderer at ID -1 and leaves other macros literal (1.360971ms)
+✔ fixture preset leads to a rich mock completion and equivalent streaming payload (30.135498ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.764196

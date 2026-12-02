@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mixed",
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "林灯",
+      "description": "为测试开场白而建立的合成角色。",
+      "first_mes": "欢迎，{{user}}。**这里是灯塔。**\n\n[RENDER-MARKER]\n\n<details class=\"greeting-panel\"><summary>展开状态栏</summary><p><span style=\"color: rgb(0, 145, 137);\">灯塔信号</span>已就绪</p></details>",
+      "alternate_greetings": [
+        "**夜班开场白**\n\n<details class=\"alternate-panel\"><summary>展开夜班记录</summary><p>灯火依旧。</p></details>",
+        "代码展示：\n\n```html\n<details><summary>示例代码</summary></details>\n```"
+      ]
+    }
+  },
+  {
+    "id": "fallback",
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "林灯",
+      "first_mes": "",
+      "alternate_greetings": [
+        "<details><summary>备用开场白</summary><p>空主开场白已正确回退。</p></details>"
+      ]
+    }
+  }
+]

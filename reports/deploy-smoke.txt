@@ -1,0 +1,1 @@
+PASS installer, upgrade, automatic rollback, manual rollback, private backup and restore (mock Docker)

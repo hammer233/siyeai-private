@@ -1,0 +1,17 @@
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    environment:
+      ST_DOMAIN: ${ST_DOMAIN:?}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ${ST_RELEASE_DIR:?}/deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${ST_HOME:?}/runtime/caddy-data:/data
+      - ${ST_HOME:?}/runtime/caddy-config:/config
+    depends_on:
+      sillytavern:
+        condition: service_healthy
+    restart: unless-stopped

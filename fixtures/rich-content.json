@@ -1,0 +1,43 @@
+{
+  "card": {
+    "id": "lighthouse",
+    "spec": "chara_card_v2",
+    "spec_version": "2.0",
+    "data": {
+      "name": "林灯",
+      "first_mes": "欢迎，{{user}}。**值班状态**\n\n| 项目 | 状态 | 当前备注 |\n| :--- | :---: | :--- |\n| 灯塔 | 正常 | 能见度良好 |\n| 渡口 | 暂停 | 等待潮水 |\n\n<details><summary>打开交接记录</summary><p>上一班已完成巡检。</p></details>",
+      "alternate_greetings": [
+        "<table><caption>夜班日志</caption><thead><tr><th scope=\"col\">时间</th><th scope=\"col\">记录</th></tr></thead><tbody><tr><td>23:15</td><td><span style=\"color: teal;\"><strong>巡检完成</strong></span></td></tr></tbody></table>",
+        "以下是编辑示例。\n\n```html\n<table><tr><td>示例</td></tr></table>\n```"
+      ]
+    }
+  },
+  "preset": {
+    "prompts": [
+      {
+        "identifier": "fixture-status-format",
+        "name": "状态表回归样本",
+        "system_prompt": true,
+        "role": "system",
+        "content": "[fixture:status-format] 用标题、两列表格和折叠记录展示状态。另用 [状态]…[/状态] 标记结尾。"
+      }
+    ],
+    "prompt_order": [
+      { "character_id": 100001, "order": [{ "identifier": "fixture-status-format", "enabled": true }] }
+    ]
+  },
+  "modelReply": "## 下一班交接\n\n| 设备 | 状态 |\n| --- | --- |\n| 信号灯 | 已点亮 |\n\n<details><summary>展开值班日志</summary><p>20:00 已确认。</p></details>\n\n[状态]待巡视[/状态]",
+  "regex": {
+    "scriptName": "状态标记变换",
+    "findRegex": "/\\[状态\\]([^\\[]+)\\[\\/状态\\]/g",
+    "replaceString": "<details class=\"status-card\"><summary>状态面板</summary><p>$1</p></details>",
+    "trimStrings": [],
+    "placement": [2],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+}
